@@ -1,0 +1,31 @@
+body { background: #fdf8f3; }
+
+.navbar-lapka { background: #e07a3f; }
+.navbar-lapka .navbar-brand { font-weight: bold; }
+
+.btn-primary {
+    --bs-btn-bg: #e07a3f;
+    --bs-btn-border-color: #e07a3f;
+    --bs-btn-hover-bg: #c4652d;
+    --bs-btn-hover-border-color: #c4652d;
+    --bs-btn-active-bg: #b85a24;
+}
+.btn-outline-primary {
+    --bs-btn-color: #e07a3f;
+    --bs-btn-border-color: #e07a3f;
+    --bs-btn-hover-bg: #e07a3f;
+    --bs-btn-hover-border-color: #e07a3f;
+}
+h1 { color: #b85a24; }
+
+.tile { transition: transform 0.15s; }
+.tile:hover { transform: translateY(-3px); }
+.tile .icon { font-size: 42px; }
+
+.navbar-lapka .nav-link { color: #fff; }
+.navbar-lapka .nav-link:hover { text-decoration: underline; }
+
+.status-available { background: #d1e7dd; color: #0f5132; }
+.status-reserved  { background: #fff3cd; color: #664d03; }
+.status-adopted   { background: #cfe2ff; color: #084298; }
+.status-archived  { background: #e2e3e5; color: #41464b; }

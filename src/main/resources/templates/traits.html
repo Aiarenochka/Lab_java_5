@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Особливості')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('traits')}"></nav>
+
+<main class="container my-4">
+    <h1 class="mb-3">Особливості</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <form class="card card-body shadow-sm mb-4" th:action="@{/traits/save}" th:object="${trait}" method="post">
+        <h5 class="mb-3" th:text="${trait.id == null} ? 'Нова особливість' : 'Редагування особливості, ID ' + ${trait.id}"></h5>
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label" for="name">Назва *</label>
+                <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50">
+                <div class="invalid-feedback" th:errors="*{name}"></div>
+            </div>
+            <div class="col-md-8">
+                <label class="form-label" for="description">Опис</label>
+                <input class="form-control" th:field="*{description}" maxlength="255">
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Зберегти</button>
+            <a class="btn btn-secondary" th:href="@{/traits}">Скасувати</a>
+        </div>
+    </form>
+
+    <table class="table table-hover align-middle bg-white shadow-sm">
+        <thead>
+        <tr><th>ID</th><th>Назва</th><th>Опис</th><th>Тварин</th><th class="text-end">Дії</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="t : ${traits}">
+            <td th:text="${t.id}"></td>
+            <td th:text="${t.name}"></td>
+            <td th:text="${t.description}"></td>
+            <td th:text="${t.pets.size()}"></td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" title="Тварини з особливістю"
+                   th:href="@{/traits/{id}(id=${t.id})}"><i class="bi bi-eye"></i></a>
+                <a class="btn btn-sm btn-outline-primary ms-1" title="Редагувати"
+                   th:href="@{/traits/edit/{id}(id=${t.id})}"><i class="bi bi-pencil"></i></a>
+                <form class="d-inline" method="post" th:action="@{/traits/delete/{id}(id=${t.id})}"
+                      th:data-name="${t.name}"
+                      onsubmit="return confirm('Видалити особливість «' + this.dataset.name + '»?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger ms-1" title="Видалити">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

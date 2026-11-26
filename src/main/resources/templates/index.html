@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Тварини')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('pets')}"></nav>
+
+<main class="container my-4">
+    <h1 class="mb-3">Тварини</h1>
+    <div th:replace="~{fragments :: messages}"></div>
+
+    <form class="card card-body shadow-sm mb-4" th:action="@{/save}" th:object="${pet}" method="post">
+        <h5 class="mb-3" th:text="${pet.id == null} ? 'Нова тварина' : 'Редагування тварини, ID ' + ${pet.id}"></h5>
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" for="name">Кличка *</label>
+                <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50">
+                <div class="invalid-feedback" th:errors="*{name}"></div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="shelter">Притулок *</label>
+                <select class="form-select" id="shelter" name="shelter"
+                        th:classappend="${#fields.hasErrors('shelter')} ? 'is-invalid'">
+                    <option value="">— оберіть —</option>
+                    <option th:each="s : ${shelters}" th:value="${s.id}"
+                            th:text="${s.name + ' (' + s.city + ')'}"
+                            th:selected="${pet.shelter != null and pet.shelter.id == s.id}"></option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{shelter}"></div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label" for="species">Вид *</label>
+                <select class="form-select" th:field="*{species}" th:errorclass="is-invalid">
+                    <option value="">— оберіть —</option>
+                    <option value="dog">Собака</option>
+                    <option value="cat">Кіт</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{species}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="sex">Стать *</label>
+                <select class="form-select" th:field="*{sex}" th:errorclass="is-invalid">
+                    <option value="">— оберіть —</option>
+                    <option value="male">Хлопчик</option>
+                    <option value="female">Дівчинка</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{sex}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="status">Статус *</label>
+                <select class="form-select" th:field="*{status}" th:errorclass="is-invalid">
+                    <option value="">— оберіть —</option>
+                    <option value="available">Шукає дім</option>
+                    <option value="reserved">Зарезервовано</option>
+                    <option value="adopted">Усиновлено</option>
+                    <option value="archived">Архів</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{status}"></div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label" for="breed">Порода</label>
+                <input class="form-control" th:field="*{breed}" maxlength="100" placeholder="метис">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="ageMonths">Вік (місяців) *</label>
+                <input class="form-control" type="number" min="0" th:field="*{ageMonths}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{ageMonths}"></div>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="weightKg">Вага (кг)</label>
+                <input class="form-control" type="number" step="0.01" min="0.01" th:field="*{weightKg}" th:errorclass="is-invalid">
+                <div class="invalid-feedback" th:errors="*{weightKg}"></div>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label" for="adoptedAt">Дата усиновлення</label>
+                <input class="form-control" type="date" th:field="*{adoptedAt}">
+            </div>
+            <div class="col-md-8">
+                <label class="form-label" for="description">Опис</label>
+                <textarea class="form-control" rows="2" th:field="*{description}"></textarea>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label d-block">Особливості</label>
+                <input type="hidden" name="_traits" value="on">
+                <div class="form-check form-check-inline" th:each="t : ${traits}">
+                    <input class="form-check-input" type="checkbox" name="traits"
+                           th:id="'trait' + ${t.id}" th:value="${t.id}"
+                           th:checked="${pet.traits.![id].contains(t.id)}">
+                    <label class="form-check-label" th:for="'trait' + ${t.id}" th:text="${t.name}"></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Зберегти</button>
+            <a class="btn btn-secondary" th:href="@{/}">Скасувати</a>
+        </div>
+    </form>
+
+    <form class="d-flex gap-2 align-items-center mb-3" th:action="@{/search}" method="get">
+        <label for="searchId" class="mb-0">Пошук за ID:</label>
+        <input class="form-control" style="width: 120px" type="number" min="1"
+               id="searchId" name="id" th:value="${searchId}">
+        <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Знайти</button>
+        <a class="btn btn-secondary" th:href="@{/}"><i class="bi bi-list"></i> Показати всі</a>
+    </form>
+
+    <table class="table table-hover align-middle bg-white shadow-sm" th:unless="${#lists.isEmpty(pets)}">
+        <thead>
+        <tr>
+            <th>ID</th><th>Кличка</th><th>Вид</th><th>Вік (міс.)</th><th>Вага (кг)</th>
+            <th>Притулок</th><th>Особливості</th><th>Статус</th><th>Додано</th><th class="text-end">Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pets}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.name}"></td>
+            <td th:text="${@labels.species(p.species)}"></td>
+            <td th:text="${p.ageMonths}"></td>
+            <td th:text="${p.weightKg != null} ? ${#numbers.formatDecimal(p.weightKg, 1, 2, 'COMMA')} : ''"></td>
+            <td><a th:href="@{/shelters/{id}(id=${p.shelter.id})}" th:text="${p.shelter.name}"></a></td>
+            <td>
+                <a th:each="t : ${p.traits}" class="badge text-bg-light border text-decoration-none me-1"
+                   th:href="@{/traits/{id}(id=${t.id})}" th:text="${t.name}"></a>
+            </td>
+            <td><span th:class="|badge status-${p.status}|" th:text="${@labels.status(p.status)}"></span></td>
+            <td class="text-nowrap" th:text="${p.addedAt != null} ? ${#temporals.format(p.addedAt, 'dd.MM.yyyy HH:mm')} : ''"></td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-primary" title="Редагувати"
+                   th:href="@{/edit/{id}(id=${p.id})}"><i class="bi bi-pencil"></i></a>
+                <form class="d-inline" method="post" th:action="@{/delete/{id}(id=${p.id})}"
+                      th:data-name="${p.name}"
+                      onsubmit="return confirm('Видалити тварину «' + this.dataset.name + '»?')">
+                    <button type="submit" class="btn btn-sm btn-outline-danger ms-1" title="Видалити">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    <div class="text-muted" th:if="${#lists.isEmpty(pets)}">Записів не знайдено</div>
+</main>
+</body>
+</html>

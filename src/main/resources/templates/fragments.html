@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' — Lapka'"></title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.5/dist/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/1.11.3/font/bootstrap-icons.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar(active)" class="navbar navbar-expand-lg navbar-dark navbar-lapka">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">🐾 Lapka</a>
+        <div class="navbar-nav">
+            <a class="nav-link" th:classappend="${active == 'pets'} ? 'fw-bold'" th:href="@{/}">Тварини</a>
+            <a class="nav-link" th:classappend="${active == 'shelters'} ? 'fw-bold'" th:href="@{/shelters}">Притулки</a>
+            <a class="nav-link" th:classappend="${active == 'traits'} ? 'fw-bold'" th:href="@{/traits}">Особливості</a>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="messages">
+    <div class="alert alert-success py-2" th:if="${message}" th:text="${message}"></div>
+    <div class="alert alert-danger py-2" th:if="${error}" th:text="${error}"></div>
+</div>
+
+</body>
+</html>
