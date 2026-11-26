@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Особливості')}"></head>
+<head th:replace="~{fragments :: head('Особливості')}">
+    <title>Особливості</title>
+</head>
 <body>
 <nav th:replace="~{fragments :: navbar('traits')}"></nav>
 
@@ -15,12 +17,12 @@
         <div class="row g-3">
             <div class="col-md-4">
                 <label class="form-label" for="name">Назва *</label>
-                <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50">
+                <input id="name" class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50">
                 <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
             <div class="col-md-8">
                 <label class="form-label" for="description">Опис</label>
-                <input class="form-control" th:field="*{description}" maxlength="255">
+                <input id="description" class="form-control" th:field="*{description}" maxlength="255">
             </div>
         </div>
 

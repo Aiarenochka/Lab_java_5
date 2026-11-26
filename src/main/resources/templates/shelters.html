@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Притулки')}"></head>
+<head th:replace="~{fragments :: head('Притулки')}">
+    <title>Притулки</title>
+</head>
 <body>
 <nav th:replace="~{fragments :: navbar('shelters')}"></nav>
 
@@ -15,27 +17,27 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label" for="name">Назва *</label>
-                <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="150">
+                <input id="name" class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="150">
                 <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
             <div class="col-md-6">
                 <label class="form-label" for="city">Місто *</label>
-                <input class="form-control" th:field="*{city}" th:errorclass="is-invalid" maxlength="100">
+                <input id="city" class="form-control" th:field="*{city}" th:errorclass="is-invalid" maxlength="100">
                 <div class="invalid-feedback" th:errors="*{city}"></div>
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="phone">Телефон *</label>
-                <input class="form-control" th:field="*{phone}" th:errorclass="is-invalid" maxlength="20" placeholder="+380...">
+                <input id="phone" class="form-control" th:field="*{phone}" th:errorclass="is-invalid" maxlength="20" placeholder="+380...">
                 <div class="invalid-feedback" th:errors="*{phone}"></div>
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="email">Email *</label>
-                <input class="form-control" type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="150">
+                <input id="email" class="form-control" type="email" th:field="*{email}" th:errorclass="is-invalid" maxlength="150">
                 <div class="invalid-feedback" th:errors="*{email}"></div>
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="address">Адреса</label>
-                <input class="form-control" th:field="*{address}" maxlength="255">
+                <input id="address" class="form-control" th:field="*{address}" maxlength="255">
             </div>
         </div>
 

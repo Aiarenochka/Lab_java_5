@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="uk" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments :: head('Тварини')}"></head>
+<head th:replace="~{fragments :: head('Тварини')}">
+    <title>Тварини</title>
+</head>
 <body>
 <nav th:replace="~{fragments :: navbar('pets')}"></nav>
 
@@ -15,7 +17,7 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label" for="name">Кличка *</label>
-                <input class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50">
+                <input id="name" class="form-control" th:field="*{name}" th:errorclass="is-invalid" maxlength="50">
                 <div class="invalid-feedback" th:errors="*{name}"></div>
             </div>
             <div class="col-md-6">
@@ -32,7 +34,7 @@
 
             <div class="col-md-4">
                 <label class="form-label" for="species">Вид *</label>
-                <select class="form-select" th:field="*{species}" th:errorclass="is-invalid">
+                <select id="species" class="form-select" th:field="*{species}" th:errorclass="is-invalid">
                     <option value="">— оберіть —</option>
                     <option value="dog">Собака</option>
                     <option value="cat">Кіт</option>
@@ -41,7 +43,7 @@
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="sex">Стать *</label>
-                <select class="form-select" th:field="*{sex}" th:errorclass="is-invalid">
+                <select id="sex" class="form-select" th:field="*{sex}" th:errorclass="is-invalid">
                     <option value="">— оберіть —</option>
                     <option value="male">Хлопчик</option>
                     <option value="female">Дівчинка</option>
@@ -50,7 +52,7 @@
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="status">Статус *</label>
-                <select class="form-select" th:field="*{status}" th:errorclass="is-invalid">
+                <select id="status" class="form-select" th:field="*{status}" th:errorclass="is-invalid">
                     <option value="">— оберіть —</option>
                     <option value="available">Шукає дім</option>
                     <option value="reserved">Зарезервовано</option>
@@ -62,26 +64,26 @@
 
             <div class="col-md-4">
                 <label class="form-label" for="breed">Порода</label>
-                <input class="form-control" th:field="*{breed}" maxlength="100" placeholder="метис">
+                <input id="breed" class="form-control" th:field="*{breed}" maxlength="100" placeholder="метис">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="ageMonths">Вік (місяців) *</label>
-                <input class="form-control" type="number" min="0" th:field="*{ageMonths}" th:errorclass="is-invalid">
+                <input id="ageMonths" class="form-control" type="number" min="0" th:field="*{ageMonths}" th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{ageMonths}"></div>
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="weightKg">Вага (кг)</label>
-                <input class="form-control" type="number" step="0.01" min="0.01" th:field="*{weightKg}" th:errorclass="is-invalid">
+                <input id="weightKg" class="form-control" type="number" step="0.01" min="0.01" th:field="*{weightKg}" th:errorclass="is-invalid">
                 <div class="invalid-feedback" th:errors="*{weightKg}"></div>
             </div>
 
             <div class="col-md-4">
                 <label class="form-label" for="adoptedAt">Дата усиновлення</label>
-                <input class="form-control" type="date" th:field="*{adoptedAt}">
+                <input id="adoptedAt" class="form-control" type="date" th:field="*{adoptedAt}">
             </div>
             <div class="col-md-8">
                 <label class="form-label" for="description">Опис</label>
-                <textarea class="form-control" rows="2" th:field="*{description}"></textarea>
+                <textarea id="description" class="form-control" rows="2" th:field="*{description}"></textarea>
             </div>
 
             <div class="col-12">
